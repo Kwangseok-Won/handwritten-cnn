@@ -48,7 +48,7 @@ transform = transforms.Compose(
         transforms.Grayscale(num_output_channels=1),
         transforms.Resize((28, 28)),
         transforms.ToTensor(),
-        transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
+        # transforms.Normalize((0.5,), (0.5,)),
     ]
 )
 
@@ -92,14 +92,14 @@ class NeuralNetwork(nn.Module):
     def __init__(self):
         super().__init__()
         self.cnn = nn.Sequential(
-            nn.Conv2d(1, 32, kernel_size=3, padding=1),
+            nn.Conv2d(1, 16, kernel_size=3, padding=1),
             nn.ReLU(),
             nn.MaxPool2d(2),  # 28x28 -> 14x14
-            nn.Conv2d(32, 64, kernel_size=3, padding=1),
+            nn.Conv2d(16, 32, kernel_size=3, padding=1),
             nn.ReLU(),
             nn.MaxPool2d(2),  # 14x14 -> 7x7
             nn.Flatten(),
-            nn.Linear(64 * 7 * 7, 128),
+            nn.Linear(32 * 7 * 7, 128),
             nn.ReLU(),
             nn.Dropout(0.3),
             nn.Linear(128, len(classes)),
